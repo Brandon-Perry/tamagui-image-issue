@@ -11,6 +11,8 @@ import {
   useToastController,
   XStack,
   YStack,
+  Image,
+  Text
 } from '@my/ui'
 import { ChevronDown, ChevronUp } from '@tamagui/lucide-icons'
 import { useState } from 'react'
@@ -27,41 +29,9 @@ export function HomeScreen({ onLinkPress }: { onLinkPress?: () => void }) {
       p="$4"
       bg="$background"
     >
-      <XStack
-        position="absolute"
-        width="100%"
-        t="$6"
-        gap="$6"
-        justify="center"
-        flexWrap="wrap"
-        $sm={{ position: 'relative', t: 0 }}
-      >
-        {Platform.OS === 'web' && <SwitchThemeButton />}
-      </XStack>
+      <Text>This image should work</Text>
+      <Image source={{ uri: "https://picsum.photos/200/300" }} height={100} width={100} />
 
-      <YStack gap="$4">
-        <H1
-          text="center"
-          color="$color12"
-        >
-          Welcome to Tamagui.
-        </H1>
-        <Paragraph
-          color="$color10"
-          text="center"
-        >
-          Here's a basic starter to show navigating from one screen to another.
-        </Paragraph>
-        <Separator />
-        <Paragraph text="center">
-          This screen uses the same code on Next.js and React Native.
-        </Paragraph>
-        <Separator />
-      </YStack>
-
-      <Button onPress={onLinkPress}>Link to user</Button>
-
-      <SheetDemo />
     </YStack>
   )
 }
